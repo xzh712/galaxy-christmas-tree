@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>圣诞快乐 · 星河圣诞树</title><body style="background:#050d22"><script> const box=document.createElement('div');
+ box.id='lighttree';box.style.cssText='position:fixed;inset:0;z-index:2147483647;background:radial-gradient(ellipse at 50% 65%,#123445,#050d22 60%,#030617);color:#ffe1ac;text-align:center';
+ box.innerHTML='<canvas style="width:100%;height:100%"></canvas><div style="position:absolute;top:9%;width:100%;font:italic clamp(32px,8vw,64px) Georgia">Merry Christmas</div><button style="position:absolute;bottom:6%;left:50%;transform:translateX(-50%);background:#081427;color:#ffe1ac;border:1px solid #b19265;border-radius:25px;padding:10px 19px;white-space:nowrap">打开 3D 版</button>';
+ document.body.append(box);box.lastChild.onclick=()=>location.href='./';
+ const c=box.firstChild,g=c.getContext('2d'),r=Math.random,pts=Array.from({length:2300},(_,i)=>[Math.sqrt(r()),i*2.4,r(),r()]);
+ let w,h,L,spin=0;
+ function size(){w=innerWidth;h=innerHeight;L=Math.min(w*1.1,h*.59);const d=Math.min(2,devicePixelRatio);c.width=w*d;c.height=h*d;g.scale(d,d)}
+ size();addEventListener('resize',size);c.onclick=()=>spin+=1.4;
+ function draw(t){g.clearRect(0,0,w,h);g.save();g.translate(w/2,h*.52-L/2);g.globalCompositeOperation='lighter';
+ pts.forEach(([y,a,b,q],i)=>{
+ const ribbon=i%5===0, snow=i%8===0,A=(ribbon?y*30+b*.28:a)+t*.00037+spin,R=y*L*.36*(ribbon?1:Math.sqrt(b)),x=snow?(q-.5)*w:R*Math.cos(A),v=snow?(b*h+t*.018)%h-h*.52+L/2:L*y+.19*R*Math.sin(A),s=(snow?.85:ribbon?1.45:1)*(.5+q)*Math.min(1.5,L/350);
+ g.fillStyle=snow?'#abcaff':ribbon?'#ffbd56':q>.91?'#ff7053':q>.72?'#ffeaaf':'#35e9c7';g.globalAlpha=.5+.35*Math.sin(a+t*.002);g.beginPath();g.arc(x,v,s,0,7);g.fill();g.globalAlpha*=.12;g.beginPath();g.arc(x,v,s*3,0,7);g.fill()});
+ g.globalAlpha=1;g.shadowColor='#ffad47';g.shadowBlur=20;g.fillStyle='#ffe4a2';g.beginPath();for(let i=0;i<10;i++){let a=i*Math.PI/5,R=L*(i%2?.022:.052);g.lineTo(R*Math.sin(a),-R*Math.cos(a))}g.fill();g.restore();requestAnimationFrame(draw)}
+ draw(0)
+</script></body></html>
