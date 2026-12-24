@@ -16,6 +16,44 @@
     <link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/@fontsource/long-cang/index.css" />
     <link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/@fontsource/great-vibes/index.css" />
   </noscript>
+.greeting {
+  left: calc(2 * var(--view-w)) !important;
+  right: auto !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  margin-inline: 0 !important;
+  text-align: left !important;
+}
+
+@media (min-width: 821px) {
+  .greeting {
+    left: calc(2.5 * var(--view-w)) !important;
+    right: auto !important;
+    top: calc(20 * var(--view-h)) !important;
+    margin-inline: 0 !important;
+    text-align: left !important;
+  }
+}
+
+@media (max-width: 820px) {
+  .greeting {
+    left: calc(3 * var(--view-w)) !important;
+    right: auto !important;
+    margin: 0 !important;
+    text-align: left !important;
+  }
+}
+
+/* 手机竖屏强制横置旋转：横屏底部 = 竖屏左侧 */
+body.landscape-rotated .greeting {
+  left: calc(4 * var(--view-w)) !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: calc(4 * var(--view-h)) !important;
+  margin: 0 !important;
+  text-align: left !important;
+  max-width: calc(85 * var(--view-w)) !important;
+}  
   <style>
 :root {
   color-scheme: dark;
